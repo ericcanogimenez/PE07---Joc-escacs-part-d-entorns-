@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant J as Jugador
+    participant UI as Interfície (jugada)
+    participant V as Validador (peça)
+    participant T as Tauler
+
+    Note over J, T: Escenari: Moviment Il·legal
+    J->>UI: Introdueix coordenades (ex: A2 a A5)
+    UI->>UI: Validar format coordenades
+    UI->>V: Demanar validació (peons, cavalls, etc.)
+    V->>V: Comprovar regles de la peça
+    V-->>UI: Retorna FALSE (Moviment no permès)
+    UI->>J: Mostra missatge d'error
+    UI->>J: Torna a demanar entrada (Bucle reintent)
